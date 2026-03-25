@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: teencare-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: teencare
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+  backend:
+    build: ./back-end
+    container_name: teencare-backend
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: teencare
+      DB_SYNC: "true"
+      NODE_ENV: development
+    depends_on:
+      - db
+    restart: always
+
+  frontend:
+    build: ./front-end
+    container_name: teencare-frontend
+    ports:
+      - "3001:3000"
+    environment:
+      NEXT_PUBLIC_BE_URL: http://localhost:3000/v1
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  pgdata:
