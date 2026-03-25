@@ -48,35 +48,7 @@ Dữ liệu seed bao gồm: **2 phụ huynh, 3 học sinh, 3 lớp học, 3 gói
 
 ## Database Schema
 
-```
-┌──────────────┐     ┌──────────────┐     ┌──────────────────────┐
-│   parents    │     │   students   │     │   class_registrations │
-│──────────────│     │──────────────│     │──────────────────────│
-│ id (PK)      │◄───┐│ id (PK)      │◄───┐│ id (PK)              │
-│ name         │    ││ name         │    ││ class_id (FK)         │
-│ phone        │    ││ dob          │    ││ student_id (FK)       │
-│ email        │    ││ gender       │    ││ registered_at         │
-│ created_at   │    ││ current_grade│    │└──────────────────────┘
-│ updated_at   │    ││ parent_id(FK)│────┘
-└──────────────┘    ││ created_at   │     ┌──────────────────────┐
-                    ││ updated_at   │     │   subscriptions      │
-                    │└──────────────┘     │──────────────────────│
-                    │                     │ id (PK)              │
-                    │                     │ student_id (FK)      │──┘
-                    │ ┌──────────────┐    │ package_name         │
-                    │ │   classes    │    │ start_date           │
-                    │ │──────────────│    │ end_date             │
-                    └─│ id (PK)      │    │ total_sessions       │
-                      │ name         │    │ used_sessions        │
-                      │ subject      │    │ created_at           │
-                      │ day_of_week  │    │ updated_at           │
-                      │ time_slot    │    └──────────────────────┘
-                      │ teacher_name │
-                      │ max_students │
-                      │ created_at   │
-                      │ updated_at   │
-                      └──────────────┘
-```
+
 
 ## API Endpoints
 
